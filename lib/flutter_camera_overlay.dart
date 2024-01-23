@@ -4,16 +4,12 @@ import 'package:flutter/services.dart';
 import 'package:flutter_camera_overlay_new/model.dart';
 import 'package:flutter_camera_overlay_new/overlay_shape.dart';
 
-
-
 typedef XFileCallback = void Function(XFile file);
 
- myCameras (){
-    return  availableCameras();
-
-  }
-  // CameraDescription cameraDescription;
-
+myCameras() {
+  return availableCameras();
+}
+// CameraDescription cameraDescription;
 
 class CameraOverlay extends StatefulWidget {
   const CameraOverlay(
@@ -50,7 +46,11 @@ class _FlutterCameraOverlayState extends State<CameraOverlay> {
   @override
   void initState() {
     super.initState();
-    controller = CameraController(widget.camera, ResolutionPreset.max);
+    controller = CameraController(
+      widget.camera,
+      ResolutionPreset.max,
+      enableAudio: false,
+    );
     controller.initialize().then((_) {
       if (!mounted) {
         return;
@@ -118,8 +118,8 @@ class _FlutterCameraOverlayState extends State<CameraOverlay> {
                 )),
           ),
         if (widget.enableCaptureButton)
-          Align(
-            alignment: Alignment.bottomCenter,
+          Positioned(
+            bottom: 20,
             child: Material(
                 color: Colors.transparent,
                 child: Container(
@@ -145,6 +145,16 @@ class _FlutterCameraOverlayState extends State<CameraOverlay> {
                       iconSize: 72,
                     ))),
           ),
+        Positioned(
+          top: 18,
+          left: 2,
+          child: IconButton(
+              onPressed: () {
+                Navigator.pop(context);
+              },
+              icon: const Icon(Icons.arrow_back_ios_new_outlined,
+                  size: 25, color: Colors.white)),
+        ),
       ],
     );
   }
